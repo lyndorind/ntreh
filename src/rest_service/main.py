@@ -11,3 +11,6 @@ def read_root():
 @app.get("/health")
 def health_check():
     return {"status": "ok"}
+@app.get("/info")
+def service_info():
+    return {"service": "rest-service", "version": "0.1.1"}
