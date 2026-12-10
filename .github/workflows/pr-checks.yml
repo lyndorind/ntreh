@@ -4,6 +4,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: write
+
 jobs:
   lint-and-test:
     runs-on: ubuntu-latest
@@ -20,8 +23,8 @@ jobs:
       - name: Run Ruff linter
         run: uv run ruff check .
 
-      - name: Run Pytest unit tests with coverage
-        run: uv run pytest -v --cov=src --cov-report=xml
+      - name: Run Pytest unit tests with coverage and Allure
+        run: uv run pytest -v --cov=src --cov-report=xml --alluredir=allure-results
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v4
@@ -29,3 +32,27 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: ./coverage.xml
           fail_ci_if_error: true
+
+      - name: Get Allure history
+        uses: actions/checkout@v4
+        if: always()
+        continue-on-error: true
+        with:
+          ref: gh-pages
+          path: gh-pages
+
+      - name: Generate Allure Report
+        uses: simple-elf/allure-report-action@v1.7
+        if: always()
+        with:
+          allure_results: allure-results
+          allure_history: allure-history
+          keep_reports: 10
+
+      - name: Deploy Allure Report to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        if: always()
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: allure-history
