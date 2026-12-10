@@ -1,0 +1,22 @@
+[project]
+name = "rest-service"
+version = "0.1.0"
+description = "REST API service for CI/CD Lab 2"
+readme = "README.md"
+authors = [
+    { name = "nikitaenotik", email = "ukrainenikita8@gmail.com" }
+]
+requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = ["fastapi", "rest", "cicd", "kpi"]
+dependencies = [
+    "fastapi>=0.166.0",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[project.scripts]
+rest-service = "rest_service:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
