@@ -24,6 +24,8 @@ ITEMS = [{"id": 1, "name": "Carabiner"}, {"id": 2, "name": "Rope"}]
 @app.get("/items")
 def get_items():
     return {"items": ITEMS}
+
+
 @app.get("/items/{item_id}")
 def get_item(item_id: int):
     for item in ITEMS:
