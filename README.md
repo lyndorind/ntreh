@@ -8,3 +8,4 @@ uv sync
 uv run uvicorn rest_service.main:app --reload
 ```
 Swagger UI: http://127.0.0.1:8000/docs
+Endpoints: /, /health, /items, /items/{item_id}

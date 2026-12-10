@@ -11,6 +11,22 @@ def read_root():
 @app.get("/health")
 def health_check():
     return {"status": "ok"}
+
+
 @app.get("/info")
 def service_info():
     return {"service": "rest-service", "version": "0.1.1"}
+
+
+ITEMS = [{"id": 1, "name": "Carabiner"}, {"id": 2, "name": "Rope"}]
+
+
+@app.get("/items")
+def get_items():
+    return {"items": ITEMS}
+@app.get("/items/{item_id}")
+def get_item(item_id: int):
+    for item in ITEMS:
+        if item["id"] == item_id:
+            return item
+    return {"error": "Item not found"}
