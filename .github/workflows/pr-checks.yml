@@ -5,7 +5,7 @@ on:
     branches: [main]
 
 jobs:
-  lint:
+  lint-and-test:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -19,3 +19,6 @@ jobs:
 
       - name: Run Ruff linter
         run: uv run ruff check .
+
+      - name: Run Pytest unit tests with coverage
+        run: uv run pytest -v --cov=src --cov-report=xml
